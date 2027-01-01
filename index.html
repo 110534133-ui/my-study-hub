@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Hub — 個人學習筆記與工具站</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-hover: #1f2937;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.5rem 4rem;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.75rem;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .search-input {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      min-width: 240px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+    .card-cat {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+    .card p { font-size: 0.95rem; color: var(--muted); margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.06);
+      color: #d1d5db;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">AGENTS.md 規範驅動</span>
+      <h1>Study Hub — 個人學習筆記站</h1>
+      <p class="subtitle">透過建立一致的 AI 開發規範（AGENTS.md），快速擴充與整理資管系核心課程筆記。</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="Web">Web 開發</button>
+        <button class="filter-btn" data-filter="SQL">資料庫</button>
+        <button class="filter-btn" data-filter="DevOps">虛擬化與部署</button>
+        <button class="filter-btn" data-filter="AI">AI 應用</button>
+      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="搜尋筆記關鍵字..." />
+    </div>
+
+    <section class="grid" id="cardGrid">
+      <article class="card" data-category="Web">
+        <div>
+          <div class="card-cat">Web 開發</div>
+          <h2>ASP.NET MVC 分頁與搜尋實作</h2>
+          <p>整理 Controller、DBService 與 ViewModel 的資料流，利用 ROW_NUMBER() 搭配 ForPaging 實作高效分頁查詢。</p>
+        </div>
+        <div class="tags"><span class="tag">C#</span><span class="tag">MVC</span><span class="tag">Pagination</span></div>
+      </article>
+
+      <article class="card" data-category="SQL">
+        <div>
+          <div class="card-cat">資料庫</div>
+          <h2>關聯式資料庫正規化 (1NF~3NF)</h2>
+          <p>拆解重複資料與更新異常問題，確保每個非鍵屬性都完全相依且直接相依於主鍵。</p>
+        </div>
+        <div class="tags"><span class="tag">SQL</span><span class="tag">3NF</span><span class="tag">Schema</span></div>
+      </article>
+
+      <article class="card" data-category="DevOps">
+        <div>
+          <div class="card-cat">虛擬化與部署</div>
+          <h2>Docker Compose 與 Nginx 反向代理</h2>
+          <p>透過 docker-compose.yml 編排多容器服務，並使用 Nginx 進行流量轉發與 SSL 憑證管理。</p>
+        </div>
+        <div class="tags"><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">Linux</span></div>
+      </article>
+
+      <article class="card" data-category="AI">
+        <div>
+          <div class="card-cat">AI 應用</div>
+          <h2>AGENTS.md 規範化協作流程</h2>
+          <p>先定義專案目錄、UI 色票與元件結構，讓 AI 能在不破壞既有架構的情況下快速生成新頁面。</p>
+        </div>
+        <div class="tags"><span class="tag">Workflow</span><span class="tag">Prompt</span><span class="tag">GitHub Pages</span></div>
+      </article>
+    </section>
+
+    <footer>
+      Built with AGENTS.md rules · Hosted on GitHub Pages · 資管三A 鍾雨凝 (1311531012)
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    const searchInput = document.getElementById('searchInput');
+    let currentFilter = 'all';
+
+    function filterCards() {
+      const q = searchInput.value.toLowerCase();
+      cards.forEach(card => {
+        const matchCat = currentFilter === 'all' || card.dataset.category === currentFilter;
+        const matchText = card.innerText.toLowerCase().includes(q);
+        card.style.display = (matchCat && matchText) ? 'flex' : 'none';
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        filterCards();
+      });
+    });
+
+    searchInput.addEventListener('input', filterCards);
+  </script>
+</body>
+</html>
